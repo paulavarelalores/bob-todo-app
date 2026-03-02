@@ -1,0 +1,365 @@
+/* ============================================================================
+   Todo Application - Stylesheet
+   Responsive design with clean, modern aesthetics.
+   Supports loading, empty, error, and completed states.
+   ============================================================================ */
+
+/* --- Reset & Base ---------------------------------------------------------- */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+                 Ubuntu, Cantarell, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* --- Layout --------------------------------------------------------------- */
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* --- Header --------------------------------------------------------------- */
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: #2c3e50;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+}
+
+/* --- Sections ------------------------------------------------------------- */
+
+.add-todo-section,
+.todos-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.add-todo-section h2,
+.todos-section h2 {
+    font-size: 1.2rem;
+    color: #2c3e50;
+    margin-bottom: 1.25rem;
+}
+
+/* --- Form ----------------------------------------------------------------- */
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid #dce1e7;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #333;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+/* --- Buttons -------------------------------------------------------------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: #3498db;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    box-shadow: 0 2px 6px rgba(52, 152, 219, 0.4);
+}
+
+.btn-secondary {
+    background-color: #ecf0f1;
+    color: #555;
+}
+
+.btn-secondary:hover {
+    background-color: #dfe6e9;
+}
+
+.btn-success {
+    background-color: #27ae60;
+    color: #fff;
+    font-size: 0.82rem;
+    padding: 0.45rem 0.9rem;
+}
+
+.btn-success:hover {
+    background-color: #219a52;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: #fff;
+    font-size: 0.82rem;
+    padding: 0.45rem 0.9rem;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+.btn-icon {
+    font-size: 1rem;
+}
+
+/* --- Todos Header --------------------------------------------------------- */
+
+.todos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.todo-count {
+    background-color: #eaf4fd;
+    color: #2980b9;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+}
+
+/* --- Loading State -------------------------------------------------------- */
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 0;
+    color: #7f8c8d;
+    gap: 0.75rem;
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #dce1e7;
+    border-top-color: #3498db;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Empty State ---------------------------------------------------------- */
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 0;
+    color: #95a5a6;
+}
+
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+}
+
+.empty-state h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+    color: #7f8c8d;
+}
+
+/* --- Error State ---------------------------------------------------------- */
+
+.error-state {
+    text-align: center;
+    padding: 2rem 0;
+    color: #c0392b;
+}
+
+.error-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.error-state h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+.error-state p {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 1rem;
+}
+
+/* --- Todo Items ----------------------------------------------------------- */
+
+.todos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.todo-item {
+    border: 1.5px solid #eaecef;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.todo-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    border-color: #d0d7de;
+}
+
+/* Completed todo — muted appearance */
+.todo-item.completed {
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+    opacity: 0.75;
+}
+
+.todo-header {
+    margin-bottom: 0.3rem;
+}
+
+.todo-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* Strikethrough for completed todos */
+.todo-item.completed .todo-title {
+    text-decoration: line-through;
+    color: #95a5a6;
+}
+
+.todo-description {
+    font-size: 0.875rem;
+    color: #636e72;
+    margin-bottom: 0.75rem;
+}
+
+.todo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.todo-date {
+    font-size: 0.78rem;
+    color: #b2bec3;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+footer {
+    text-align: center;
+    color: #95a5a6;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    line-height: 1.8;
+}
+
+.footer-links a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* --- Responsive ----------------------------------------------------------- */
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.7rem;
+    }
+
+    .add-todo-section,
+    .todos-section {
+        padding: 1.25rem;
+    }
+
+    .todo-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .todo-actions {
+        width: 100%;
+    }
+
+    .btn-success,
+    .btn-danger {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+/* Made with Bob */
